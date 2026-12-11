@@ -116,7 +116,7 @@ void wallpaper(){
 	cout << "Enter Y to replace the background:";
 	cin >> c;
 	if(c!='Y') return;
-	system("copy playmc.png D:\\tmp114514.png");
+	system("copy .\\download\\playmc.png D:\\tmp114514.png");
     if(!setwallpaper(L"D:\\tmp114514.png")){
     	MessageBox(NULL, "Cannot set desktop wallpaper!", "Initializer", MB_OK|MB_ICONERROR);
 	}
@@ -153,22 +153,23 @@ void software(){
 	cout << "Enter Y to install softwares:";
 	cin >> c;
 	if(c!='Y') return;
-	system("start 7z.exe");
-	system("start active.bat");
-	system("start cpeditor.exe");
-	system("start firefox.exe");
-	system("start quicker.msi");
+	system("start .\\download\\7z.exe");
+	system("start .\\download\\active.bat");
+	system("start .\\download\\cpeditor.exe");
+	system("start .\\download\\firefox.exe");
+	system("start .\\download\\quicker.msi");
 	CreateDirectory("D:\\lock", NULL);
-	system("copy lock.cfg D:\\lock\\lock.cfg");
-	system("copy lock.exe D:\\lock\\lock.exe");
-	system("start NeatDM_setup.exe");
+	system("copy .\\download\\lock.cfg D:\\lock\\lock.cfg");
+	system("copy .\\download\\lock.exe D:\\lock\\lock.exe");
+	system("start .\\download\\NeatDM_setup.exe");
 }
 
-int main(){
+int main(int argc, const char* argv[]){
 	CreateDirectory("D:\\pbcoding", NULL);
 	devcpp();
 	download();
-	system("copy template.cpp D:\\pbcoding\\template.cpp");
+	SetCurrentDirectory(argv[0]);
+	system("copy .\\download\\template.cpp D:\\pbcoding\\template.cpp");
 	software();
 	wallpaper();
     system("pause");
