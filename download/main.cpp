@@ -2,8 +2,11 @@
 #include<iostream>
 #include<fstream>
 #include<string>
-
 using namespace std;
+
+const int maxn=999;
+int n;
+string cmd[maxn];
 
 int devcpp(){
     char appDataPath[MAX_PATH];
@@ -146,22 +149,22 @@ void download(){
 		system(("sm m "+filename).c_str());
 		flist >> filename;
 	}
+	flist.ignore();
+	getline(flist, filename);
+	while(filename!="#"){
+		cmd[++n] = filename;
+		getline(flist, filename);
+	}
 }
 
 void software(){
 	char c;
-	cout << "Enter Y to install softwares:";
+	cout << "Enter Y to run commands:";
 	cin >> c;
 	if(c!='Y') return;
-	system("start .\\download\\7z.exe");
-	system("start .\\download\\active.bat");
-	system("start .\\download\\cpeditor.exe");
-	system("start .\\download\\firefox.exe");
-	system("start .\\download\\quicker.msi");
-	CreateDirectory("D:\\lock", NULL);
-	system("copy .\\download\\lock.cfg D:\\lock\\lock.cfg");
-	system("copy .\\download\\lock.exe D:\\lock\\lock.exe");
-	system("start .\\download\\NeatDM_setup.exe");
+	for(int i=1;i<=n;i++){
+		system(cmd[i].c_str());
+	}
 }
 
 int main(int argc, const char* argv[]){
@@ -169,7 +172,7 @@ int main(int argc, const char* argv[]){
 	devcpp();
 	download();
 	SetCurrentDirectory(argv[0]);
-	system("copy .\\download\\template.cpp D:\\pbcoding\\template.cpp");
+	system("");
 	software();
 	wallpaper();
     system("pause");
