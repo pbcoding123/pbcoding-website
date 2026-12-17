@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>剪贴板</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
+  <style>
+    body {
+      font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f5f5;
+      padding: 30px;
+      margin: 0;
+    }
+    .md-box {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 24px 32px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      line-height: 1.7;
+      color: #24292f;
+    }
+    .md-box h1, .md-box h2, .md-box h3 { border-bottom: 1px solid #eee; padding-bottom: 6px; }
+    .md-box code {
+      background: #f6f8fa;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .md-box pre {
+      background: #f6f8fa;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    .md-box blockquote {
+      border-left: 4px solid #d0d7de;
+      margin: 0;
+      padding-left: 16px;
+      color: #57606a;
+    }
+    .md-box table { border-collapse: collapse; }
+    .md-box th, .md-box td { border: 1px solid #d0d7de; padding: 6px 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="md-box" id="output">加载中...</div>
+
+  <script type="text/template" id="md-source">
+## 剪贴板
+```
+rem 直接 Ctrl+A 复制这一段到 bat 文件运行，即可在机房自由上网
+
+@echo off
+chcp 65001 >nul
+echo =====Open net 2.6=====
+echo Create by Pbcoding.
+echo.
+net session >nul 2>&1
+if %errorlevel% neq 0 (
+echo 权限不足，需要提升。
+echo.
+pause
+exit
+)
+echo 正在进行基本操作……
+sc stop tdnetfilter
+sc delete tdnetfilter
+taskkill -IM masterhelper.exe -f
+sc stop tvnserver
+sc stop STUDSRV
+sc stop BSAgentSvr
+taskkill -IM studentmain.exe -f
+taskkill -IM ebClnt.exe -f
+taskkill -IM ebMaintain.exe -f
+echo 基本操作完成。
+pause
+cls
+echo 更改DNS......
+echo 如果你此时已经可以使用网络了，请关闭。
+echo 如果此时网页还是加载不出来，请继续。
+echo.
+pause
+netsh interface ipv4 show interface
+echo.
+set /p str="请输入你看到的<已连接>或<已启用>的适配器名称(可能是WLAN或以太网):"
+echo 正在更改适配器"%str%"的DNS......
+netsh interface ipv4 set dns name="%str%" static 8.8.8.8
+if %errorlevel% neq 0 (
+echo 设置失败，请检查网络适配器名称是否正确。
+echo.
+pause
+exit
+)
+echo 成功更改适配器"%str%"的主DNS为8.8.8.8。
+netsh interface ipv4 add dns name="%str%" 114.114.114.114 index=2
+echo 成功更改适配器"%str%"的备用DNS为114.114.114.114。
+echo.
+echo 更改完成。
+echo.
+timeout /t 5
+
+rem 看到不要删，记住这个网址，它能在机房救你一命！
+
+rem by pbcoding
+```
+  </script>
+
+  <script>
+    // 手动处理 LaTeX 公式
+    function renderMath(text) {
+      // 先处理块级公式 $$...$$
+      text = text.replace(/\$\$([\s\S]+?)\$\$/g, (match, formula) => {
+        try {
+          return katex.renderToString(formula.trim(), { displayMode: true, throwOnError: false });
+        } catch (e) {
+          return match;
+        }
+      });
+      
+      // 再处理行内公式 $...$
+      text = text.replace(/\$([^\$\n]+?)\$/g, (match, formula) => {
+        try {
+          return katex.renderToString(formula.trim(), { displayMode: false, throwOnError: false });
+        } catch (e) {
+          return match;
+        }
+      });
+      
+      return text;
+    }
+
+    // 读取 Markdown，先处理公式，再交给 marked
+    const source = document.getElementById('md-source').textContent;
+    const withMath = renderMath(source);
+    document.getElementById('output').innerHTML = marked.parse(withMath);
+  </script>
+
+</body>
+</html>
