@@ -1,0 +1,203 @@
+{
+  "download_dir": ".\\downloads\\",
+  "downloads": [
+    {
+      "name": "7-Zip",
+      "value": "https://pbcoding123.dpdns.org/download/7z.exe",
+      "group": ""
+    },
+    {
+      "name": "Luogu Background",
+      "value": "https://pbcoding123.dpdns.org/download/Luogu-Background.png",
+      "group": ""
+    },
+    {
+      "name": "Active",
+      "value": "https://pbcoding123.dpdns.org/download/active.bat",
+      "group": ""
+    },
+    {
+      "name": "CP Editor Config",
+      "value": "https://pbcoding123.dpdns.org/download/config.cpeditor",
+      "group": ""
+    },
+    {
+      "name": "Neat DM",
+      "value": "https://pbcoding123.dpdns.org/download/NeatDM_setup.exe",
+      "group": ""
+    },
+    {
+      "name": "Hydro Script",
+      "value": "https://pbcoding123.dpdns.org/download/hydro.txt",
+      "group": ""
+    },
+    {
+      "name": "Opennet",
+      "value": "https://pbcoding123.dpdns.org/download/opennet.bat",
+      "group": ""
+    },
+    {
+      "name": "Windows Background",
+      "value": "https://pbcoding123.dpdns.org/download/playmc.png",
+      "group": ""
+    },
+    {
+      "name": "Quicker",
+      "value": "https://pbcoding123.dpdns.org/download/quicker.msi",
+      "group": ""
+    },
+    {
+      "name": "Scripts",
+      "value": "https://pbcoding123.dpdns.org/download/scriptcat.zip",
+      "group": ""
+    },
+    {
+      "name": "Split & Merge",
+      "value": "https://pbcoding123.dpdns.org/download/sm.exe",
+      "group": ""
+    },
+    {
+      "name": "Lock Config",
+      "value": "https://pbcoding123.dpdns.org/download/lock.cfg",
+      "group": ""
+    },
+    {
+      "name": "Lock",
+      "value": "https://pbcoding123.dpdns.org/download/lock.exe",
+      "group": ""
+    },
+    {
+      "name": "Command Line Ex",
+      "value": "https://pbcoding123.dpdns.org/download/Command_Line_Ex.exe",
+      "group": ""
+    },
+    {
+      "name": "Template",
+      "value": "https://pbcoding123.dpdns.org/download/template.cpp",
+      "group": ""
+    },
+    {
+      "name": "Dev-C - -",
+      "value": "https://pbcoding123.dpdns.org/download/JiYuTrainer.zip",
+      "group": ""
+    },
+    {
+      "name": "Arke",
+      "value": "https://pbcoding123.dpdns.org/download/arke.exe",
+      "group": ""
+    },
+    {
+      "name": "Argus",
+      "value": "https://pbcoding123.dpdns.org/download/Argus.exe",
+      "group": ""
+    },
+    {
+      "name": "Dev C++ Settings",
+      "value": "https://pbcoding123.dpdns.org/download/devsettings.exe",
+      "group": ""
+    },
+    {
+      "name": "uulan",
+      "value": "https://pbcoding123.dpdns.org/download/uulan-windows-x64-setup.exe",
+      "group": ""
+    },
+    {
+      "name": "Smiley Sans",
+      "value": "https://pbcoding123.dpdns.org/download/font.zip",
+      "group": ""
+    },
+    {
+      "name": "Wallpaper",
+      "value": "https://pbcoding123.dpdns.org/download/wallpaper.exe",
+      "group": ""
+    }
+  ],
+  "chunk_groups": [
+    {
+      "name": "CP Editor",
+      "prefix": "https://pbcoding123.dpdns.org/download/cpeditor",
+      "suffix": ".chunk",
+      "count": 4,
+      "group": ""
+    },
+    {
+      "name": "Firefox",
+      "prefix": "https://pbcoding123.dpdns.org/download/firefox",
+      "suffix": ".chunk",
+      "count": 9,
+      "group": ""
+    }
+  ],
+  "runs": [
+    {
+      "name": "CP Editor Merge",
+      "value": "cd downloads && sm m cpeditor_001.chunk cpeditor.exe",
+      "group": "Merge"
+    },
+    {
+      "name": "Firefox Merge",
+      "value": "cd downloads && sm m firefox_001.chunk firefox.exe",
+      "group": "Merge"
+    },
+    {
+      "name": "Copy Template",
+      "value": "mkdir D:\\pbcoding &&\ncopy .\\download\\template.cpp D:\\pbcoding\\template.cpp",
+      "group": "Initial"
+    },
+    {
+      "name": "Lock",
+      "value": "mkdir D:\\lock && cd downloads && copy lock.exe D:\\lock\\lock.exe && copy lock.cfg D:\\lock\\lock.cfg",
+      "group": "Initial"
+    },
+    {
+      "name": "Install 7-Zip",
+      "value": "cd downloads && start 7z.exe",
+      "group": "Install"
+    },
+    {
+      "name": "Active Windows",
+      "value": "cd downloads && start active.bat",
+      "group": "Initial"
+    },
+    {
+      "name": "Install CP Editor",
+      "value": "cd downloads && start 7z.exe",
+      "group": "Install"
+    },
+    {
+      "name": "Install Firefox",
+      "value": "cd downloads && start firefox.exe",
+      "group": "Install"
+    },
+    {
+      "name": "Install Quicker",
+      "value": "cd downloads && start quicker.msi",
+      "group": "Install"
+    },
+    {
+      "name": "Install Neat DM",
+      "value": "cd downloads && start NeatDM_setup.exe",
+      "group": "Install"
+    },
+    {
+      "name": "Dev C++ Settings",
+      "value": "cd downloads && devsettings.exe",
+      "group": "Initial"
+    },
+    {
+      "name": "Wallpaper",
+      "value": "cd downloads && wallpaper.exe",
+      "group": "Initial"
+    },
+    {
+      "name": "Argus",
+      "value": "cd downloads && start Argus.exe",
+      "group": "Install"
+    },
+    {
+      "name": "uulan",
+      "value": "cd downloads && uulan-windows-x64-setup.exe",
+      "group": "Install"
+    }
+  ]
+}
